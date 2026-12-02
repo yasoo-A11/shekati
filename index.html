@@ -240,7 +240,7 @@ pre,.scroll{overflow-x:auto}
     <div><label for="out">طريقة الطباعة</label><select id="out"><option value="auto">تلقائي</option><option value="print">طباعة مباشرة من المتصفح</option><option value="pdf">ملف PDF أطبعه بنفسي</option></select></div>
     <div><label for="pmode">مقاس الصفحة</label><select id="pmode"><option value="a4">A4 — الشيك في أول الصفحة</option><option value="chq">صفحة بمقاس الشيك نفسه</option></select></div>
     <div><label for="align">مكان الشيك في عرض الصفحة</label><select id="align"><option value="center">في النص</option><option value="left">لازق في الشمال</option><option value="right">لازق في اليمين</option></select></div>
-    <div><label for="rot">اتجاه دخول الشيك</label><select id="rot"><option value="90">الشيك داخل بالطول — الكتابة ملفوفة يمين</option><option value="-90">الشيك داخل بالطول — الكتابة ملفوفة شمال</option><option value="0">الشيك داخل بالعرض — من غير لف</option></select></div>
+    <div><label for="rot">اتجاه دخول الشيك</label><select id="rot"><option value="-90">بالطول — ناحية التاريخ (يمين الشيك) تدخل الطابعة الأول</option><option value="90">بالطول — الناحية اللي عكس التاريخ تدخل الأول</option><option value="0">بالعرض — من غير لف</option></select></div>
     <div><label for="ox">إزاحة يمين (+) أو شمال (−) بالمللي</label><input id="ox" type="number" step="0.5"></div>
     <div><label for="oy">إزاحة لتحت (+) أو لفوق (−) بالمللي</label><input id="oy" type="number" step="0.5"></div>
     <div class="full"><p class="note">في نافذة الطباعة: المقاس 100% (Actual size)، والهوامش None، ومن غير Headers and footers. لو الكتابة طالعة مزاحة عن الشيك بمسافة ثابتة، عوضها بالإزاحة هنا.</p></div>
@@ -273,11 +273,12 @@ const CURPOS={"البنك التجاري الدولي CIB":[132.9,36.6,3.7,'Geor
 const NAMES={date:'التاريخ',payee:'اسم المستفيد',num:'المبلغ بالأرقام',words:'المبلغ بالحروف',memo:'وذلك لقاء',signer:'محرر الشيك',cross:'التسطير'};
 const DEF={date:{x:132.5,y:5.2,w:30.5,s:12,boxes:true},payee:{x:18,y:20.5,w:120,s:13},num:{x:144,y:33,w:25.5,s:11},words:{x:20,y:28.8,w:89,s:11},memo:{x:20,y:52,w:70,s:10,hide:true},signer:{x:112,y:44,w:38,s:10},cross:{x:2,y:14,w:38,s:9}};
 
-let S={cw:175,ch:80,ox:0,oy:0,out:'auto',pmode:'a4',align:'center',rot:90,sep:'/',wrap:'#',hindi:false,nocomma:false,only:true,defSigner:'',layouts:{},bg:{},log:[]};
+let S={cw:175,ch:80,ox:0,oy:0,out:'auto',pmode:'a4',align:'center',rot:-90,sep:'/',wrap:'#',hindi:false,nocomma:false,only:true,defSigner:'',layouts:{},bg:{},log:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('shekati')||'{}'))}catch(e){}
 const SEED=['تكنوتيم','جودة الكتريك','سيجما للهندسة المتطورة','شركة ICE للمقاولات والهندسة','امجاد تكنولوجي','بلو باور ابناء خالد حماده','محمد السيدعبدالظاهر وشركاه','الفارس للمقاولات العامة والتوريدات الكهربائية الفارس جروب','اسكرامكو لقياس الطاقة','تومى سيستم للتوريدات الهندسية','مؤسسة مام للصناعات الهندسيه والتوريدات','السلام تك توريدات ومقاولات','الشركة الوطنية الهندسية المتكاملة','مصنع السلام للمولدات','محمود ناجح علي أحمد','ممدوح محمود حلمي وشركاه','تكنوفالى لتجاره الاجهزه الكهربائيه','محمد محسن','روتنا لايجار السيارات','ايتك للتكنولوجيا الذكية','رامي سعد رزق اسعد','مشروعات الطاقة الكهروميكانيكية للصناعة','PetroApp','نصار دكت','أحمد محمد خلف فرغلي','عفاف أحمد محمود الحافي','مهندس ايهاب حامد','شركة بيرام للهندسة والتجارة','شركة رؤية لادارة المشروعات التجارية','جى للتنمية العقارية','سعيد اوتاك'];
 if(!(S.v>=4)){if(S.v!==3)S.layouts={};S.ox=0;S.oy=0;S.v=4}
 if(S.v<5){S.rot=90;S.v=5}
+if(S.v<6){if(S.rot!==0)S.rot=-90;S.v=6}
 if(!Array.isArray(S.sups))S.sups=[];if(!S.seed2){SEED.forEach((n,i)=>{if(!S.sups.some(x=>x.name===n))S.sups.push({id:1000+i,name:n,memo:''})});S.seed2=true}
 const save=()=>{try{localStorage.setItem('shekati',JSON.stringify(S))}catch(e){toast('المتصفح مش قادر يحفظ (المساحة ممكن تكون مليانة)')}};
 
